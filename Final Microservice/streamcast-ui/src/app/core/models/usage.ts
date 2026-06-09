@@ -5,6 +5,15 @@ export interface UsageSummary {
 }
 
 export interface UsageDetails {
+  usageId?: number;
+  titleId: number;
+  platform: string;
+  date: string;
+  views: number;
+  revenue: number;
+}
+
+export interface CreateUsage {
   titleId: number;
   platform: string;
   date: string;

@@ -15,7 +15,15 @@
         <option value="$PROJECT_DIR$/Final Microservice/Streamcast-Backend/pom.xml" />
         <option value="$PROJECT_DIR$/Final Microservice/usage-service/pom.xml" />
         <option value="$PROJECT_DIR$/Final Microservice/Identity-Auth-Service/pom.xml" />
+        <option value="$PROJECT_DIR$/Final Microservice/Compliance-Service/pom.xml" />
+        <option value="$PROJECT_DIR$/Final Microservice/schedule-service/schedule-service/pom.xml" />
+        <option value="$PROJECT_DIR$/Final Microservice/usage-service/usage-service/pom.xml" />
       </list>
+    </option>
+    <option name="ignoredFiles">
+      <set>
+        <option value="$PROJECT_DIR$/Final Microservice/Streamcast-Backend/pom.xml" />
+      </set>
     </option>
   </component>
   <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="21" project-jdk-type="JavaSDK">

@@ -9,18 +9,10 @@
         <outputRelativeToContentRoot value="true" />
         <module name="Clause-Service" />
         <module name="API-Gateway" />
+        <module name="Compliance-Service" />
         <module name="StreamCast" />
         <module name="Service-Registry" />
         <module name="Identity-Auth-Service" />
-      </profile>
-      <profile name="Annotation profile for Streamcast-Backend" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.44/lombok-1.18.44.jar" />
-        </processorPath>
-        <module name="Streamcast-Backend" />
       </profile>
       <profile name="Annotation profile for usage-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -36,11 +28,15 @@
         <module name="schedule-service" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="Streamcast-Backend" target="17" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="API-Gateway" options="-parameters" />
       <module name="Clause-Service" options="-parameters" />
+      <module name="Compliance-Service" options="-parameters" />
       <module name="Contract-Service" options="-parameters" />
       <module name="Distribution-Delivery" options="-parameters" />
       <module name="Identity-Auth-Service" options="-parameters" />

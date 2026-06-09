@@ -133,12 +133,12 @@ export class RegisterComponent {
   private loadRoles(): void {
     // Public read-only role list scoped for the registration form. /roles (admin-only)
     // would 401 here because the user isn't logged in yet.
+    // ADMIN is filtered out — self-registration must never grant admin privileges.
     this.http.get<RoleDef[]>(`${environment.apiBase}/auth/roles`).subscribe({
-      next: list => this.roles.set(list),
+      next: list => this.roles.set(list.filter(r => !this.isAdminRole(r))),
       error: () => {
         this.rolesError.set('Could not load roles from server — using defaults.');
         this.roles.set([
-          { id: 1, name: 'ADMIN' },
           { id: 2, name: 'CONTENT_OWNER' },
           { id: 3, name: 'RIGHTS_MANAGER' },
           { id: 4, name: 'SCHEDULER' },
@@ -149,6 +149,10 @@ export class RegisterComponent {
         ]);
       }
     });
+  }
+
+  private isAdminRole(r: RoleDef): boolean {
+    return (r.name ?? '').trim().toUpperCase().replace(/\s+/g, '_') === 'ADMIN';
   }
 
   submit(): void {

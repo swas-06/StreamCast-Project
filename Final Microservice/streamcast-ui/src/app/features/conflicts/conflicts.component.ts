@@ -40,6 +40,7 @@ import { SchedulesService } from '../schedules/schedules.service';
                 <th class="px-5 py-3">Overlapping schedules</th>
                 <th class="px-5 py-3">Detected</th>
                 <th class="px-5 py-3">Resolved</th>
+                <th class="px-5 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -51,6 +52,11 @@ import { SchedulesService } from '../schedules/schedules.service';
                   <span class="sc-chip" [class.sc-chip-success]="r.resolved" [class.sc-chip-danger]="!r.resolved">
                     {{ r.resolved ? 'Yes' : 'No' }}
                   </span>
+                </td>
+                <td class="px-5 py-3 text-right">
+                  <button class="sc-btn-ghost !px-2 !py-1" *ngIf="!r.resolved" (click)="resolve(r)">
+                    <mat-icon class="!text-[18px] !w-5 !h-5">done_all</mat-icon> Resolve
+                  </button>
                 </td>
               </tr>
             </tbody>
@@ -79,6 +85,16 @@ export class ConflictsComponent {
     this.api.conflictsFor(this.form.controls.schedulesId.value).subscribe({
       next: data => { this.rows.set(data); this.loading.set(false); },
       error: () => { this.loading.set(false); this.snack.open('Failed to load conflicts', 'OK', { duration: 3000 }); }
+    });
+  }
+
+  resolve(r: Conflict): void {
+    this.api.resolveConflict(r.conflictId).subscribe({
+      next: updated => {
+        this.rows.update(rs => rs.map(x => x.conflictId === r.conflictId ? updated : x));
+        this.snack.open('Conflict resolved', 'OK', { duration: 2500 });
+      },
+      error: err => this.snack.open(err?.error?.message ?? 'Resolve failed', 'OK', { duration: 3000 })
     });
   }
 }
